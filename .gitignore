@@ -1,0 +1,8 @@
+config.toml
+build/
+assets/
+shots/
+output/
+__pycache__/
+*.pyc
+*.log

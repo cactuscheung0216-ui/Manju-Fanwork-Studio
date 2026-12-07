@@ -1,0 +1,38 @@
+# Copy this file to config.toml and fill in your local ComfyUI paths.
+# 将本文件复制为 config.toml 并填入你本机的 ComfyUI 目录即可使用。
+
+[paths]
+# Stage 1 (Anima / SDXL reference sheets) ComfyUI root folder (containing ComfyUI/ and python/)
+comfy_stage1_root = "D:/ComfyUI/ComfyUI-aki-v3"
+comfy_stage1_port = 8188
+
+# Stage 3 (MiniMax H3 video+audio) ComfyUI root folder (can be the same folder if H3 nodes are installed there)
+comfy_h3_root = "D:/ComfyUI/ComfyUI-aki-v3-h3"
+comfy_h3_port = 8189
+
+[models.stage1]
+chain = "anima"
+checkpoint_or_unet = "NovaAnimeAMV70.safetensors"
+text_encoder = "qwen_3_06b_base.safetensors"
+text_encoder_type = "lumina2"
+vae = "wan_2.1_vae.safetensors"
+steps = 24
+cfg = 3.5
+sampler = "res_multistep"
+scheduler = "simple"
+
+[models.stage3]
+unet = "minimax_h3_ref2va_pruned_int8_convrot.safetensors"
+clip = "qwen3vl_32b_minimax_h3_int8_convrot.safetensors"
+video_vae = "minimax_h3_video_vae_int8_convrot.safetensors"
+video_vae_maxq = "minimax_h3_video_vae_fp16.safetensors"
+audio_vae = "minimax_h3_audio_vae_fp32.safetensors"
+sampler = "res_multistep"
+scheduler = "simple"
+ref_image_size = "match"
+crf = 12.0
+
+[runtime]
+lowvram = true
+max_consecutive_errors = 2
+shot_timeout_sec = 3600

@@ -1,0 +1,136 @@
+# ==============================================================================
+# Manju Fanwork Studio - 示例剧本（1强2弱：联手反杀 → 得势背刺 → 强者重返）
+# 萌新只需修改角色、场景和镜头描述，然后双击 START_HERE.bat 即可自动拍片！
+# ==============================================================================
+
+project_id = "harbor_duel_demo"
+title = "Harbor Rain Duel (3-Way Dynamic Balance)"
+language = "Japanese"          # 支持 Japanese / English / Chinese
+tier = "fast"                  # fast (832x480 约20分钟) | balanced (1024x576) | maxq (1344x768)
+base_seed = 20265000
+art_style = "high-budget theatrical dark fantasy Japanese anime film style, razor sharp ink lineart, dramatic rain lighting"
+
+# ---------------- 1. 角色设定（身份与状态分离，引擎自动防穿帮） ----------------
+[characters.boss]
+name = "Aurelia"
+gender_tag = "1girl, solo"
+voice_style = "regal commanding young Japanese woman voice"
+# identity 只写恒定外貌（发型/发色/角/尾/瞳色），绝不写衣服和武器！
+identity = "22-year-old dragon-girl noblewoman, long silver-lavender hair, silver dragon horns, dragon tail, sharp jade eyes"
+[characters.boss.states]
+armed = "wearing obsidian-and-gold armored battle coat, holding an emerald energy halberd spear"
+unarmed = "wearing obsidian-and-gold armored battle coat, unarmed empty bare fists raised"
+
+[characters.fencer]
+name = "Sera"
+gender_tag = "1girl, solo"
+voice_style = "poised strict young Japanese woman voice"
+identity = "20-year-old noblewoman, vibrant warm-orange high twin-tails, piercing golden eyes"
+[characters.fencer.states]
+armed = "wearing ivory-and-gold ceremonial battle coat, holding a glowing golden runic rapier"
+unarmed = "wearing ivory-and-gold ceremonial battle coat, unarmed empty bare fists raised"
+
+[characters.striker]
+name = "Nyx"
+gender_tag = "1girl, solo"
+voice_style = "agile playful sharp young Japanese woman voice"
+identity = "19-year-old catgirl, long blue-violet gradient hair, sleek cat ears, cat tail, heterochromatic sapphire-and-gold eyes"
+[characters.striker.states]
+armed = "wearing midnight-blue silver valkyrie tunic, wielding twin sapphire starlight short blades"
+unarmed = "wearing midnight-blue silver valkyrie tunic, unarmed empty bare fists raised"
+
+# ---------------- 2. 场景空镜（引擎自动加防人物过滤） ----------------
+[scenes.harbor_dock]
+description = "rain-drenched midnight industrial harbor shipping container dock yard, wet reflective black asphalt, stacked steel containers, tall sodium floodlights"
+
+[scenes.container_alley]
+description = "narrow rain-slicked canyon between tall corrugated steel shipping containers in a midnight harbor, flooded puddles and dramatic moonlight"
+
+# ---------------- 3. 分镜剧本（秒数自动对齐 17n+5，状态自动切换参考图） ----------------
+[[shots]]
+id = "shot_01"
+seconds = 4.5
+scene = "harbor_dock"
+camera = "low-angle handheld action shot"
+cast = [
+  { char = "boss", state = "armed" },
+  { char = "fencer", state = "armed" },
+  { char = "striker", state = "armed" }
+]
+action = "Under pouring rain on <Scene 1>, <Subject 2> lunges from left with her golden rapier and <Subject 3> dives from right with twin blades, yet dominant <Subject 1> whirls her halberd single-handedly to deflect both attacks simultaneously in a storm of sparks, then sweeps her dragon tail to blast them back."
+soundscape = "Heavy double steel parry clang, whistling halberd spin, massive puddle splash and pouring harbor rain."
+[shots.dialogue]
+speaker = "boss"
+line = "二人がかりでその程度か？"
+
+[[shots]]
+id = "shot_02"
+seconds = 5.2
+scene = "harbor_dock"
+camera = "dynamic tag-team tracking shot"
+cast = [
+  { char = "fencer", state = "armed" },
+  { char = "striker", state = "armed" },
+  { char = "boss", state = "armed" }
+]
+action = "Forming a temporary alliance on <Scene 1>, <Subject 1> slides low to trap <Subject 3>'s halberd shaft in a tight rapier bind; <Subject 2> sprints directly up <Subject 1>'s braced shoulder to somersault overhead and slash <Subject 3>'s unguarded back, wrenching all weapons flying into the container walls."
+soundscape = "Grinding steel weapon lock, springboard leap, twin overhead slashes and spinning weapons slamming into hollow steel."
+[shots.dialogue]
+speaker = "fencer"
+line = "先にあの龍を落とす。いいわね？"
+
+[[shots]]
+id = "shot_03"
+seconds = 5.2
+scene = "container_alley"
+camera = "explosive bare-handed martial arts shot"
+cast = [
+  { char = "fencer", state = "unarmed" },
+  { char = "striker", state = "unarmed" },
+  { char = "boss", state = "unarmed" }
+]
+action = "Fighting strictly bare-handed inside <Scene 1>, <Subject 2> ducks under <Subject 3>'s heavy fist to sweep her ankles, and <Subject 1> leaps into a devastating spinning roundhouse kick to <Subject 3>'s chest, blasting <Subject 3> smashing through stacked steel containers into billowing dust."
+soundscape = "Booming bare-fist wind crack, splashing low sweep, bone-rattling roundhouse kick and collapsing steel container crash."
+
+[[shots]]
+id = "shot_04"
+seconds = 4.5
+scene = "container_alley"
+camera = "tense close-quarters two-shot"
+cast = [
+  { char = "striker", state = "unarmed" },
+  { char = "fencer", state = "unarmed" }
+]
+action = "Landing side-by-side amid settling dust on <Scene 1> with empty bare hands, their eyes turn ice-cold in a heartbeat; <Subject 1> smirks slyly and whips a sudden point-blank spinning elbow strike toward <Subject 2>'s ribs while <Subject 2> slips back with mouth closed."
+soundscape = "Sharp playful betrayal voice, sudden fabric whip, whistling point-blank elbow strike and pouring rain."
+[shots.dialogue]
+speaker = "striker"
+line = "さて…協力はここまでよ！"
+
+[[shots]]
+id = "shot_05"
+seconds = 5.2
+scene = "container_alley"
+camera = "hyper-speed bare-handed martial arts brawl"
+cast = [
+  { char = "striker", state = "unarmed" },
+  { char = "fencer", state = "unarmed" }
+]
+action = "Strictly bare-handed inside <Scene 1>, former allies <Subject 1> and <Subject 2> erupt into a blistering martial arts flurry—rapid straight punches slam into forearm parries, flying kicks collide with raised knees, detonating white sonic air rings through pouring rain."
+soundscape = "Rapid machine-gun cadence of bare-handed punches, sharp blocks, colliding knee thuds and sonic air cracks."
+
+[[shots]]
+id = "shot_06"
+seconds = 5.2
+scene = "harbor_dock"
+camera = "climactic 3-way collision wide shot"
+cast = [
+  { char = "boss", state = "armed" },
+  { char = "fencer", state = "armed" },
+  { char = "striker", state = "armed" }
+]
+action = "Bursting back out of shattered containers onto <Scene 1>, <Subject 1> dives from the storm sky with her reclaimed halberd while <Subject 2> and <Subject 3> break off their duel to raise rapier and twin blades; all three weapons collide dead-center, carving a giant hollow shockwave ring through the pouring rain."
+soundscape = "Exploding wreckage boom, cataclysmic triple steel collision shockwave and roaring wall of displaced rainwater."
+[shots.dialogue]
+speaker = "boss"
+line = "まだ終わっていないぞ！"
